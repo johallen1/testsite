@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Calibrate Network | Our Story & Leadership Team</title>
+    <meta name="description" content="Meet the leadership team behind Calibrate Network. Founded by brand founders with 100+ years combined experience and $250M+ in e-commerce revenue.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1e3a8a);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .leader-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-12px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-color: #3b82f6;
+        }
+        
+        .leader-card img {
+            transition: all 0.3s ease;
+        }
+        
+        .leader-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            margin: 20px;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #3b82f6;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 12px);
+            background: #e2e8f0;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .metric-highlight {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-700">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/logo.png" alt="Calibrate Network" class="h-10 w-10">
+                    <span class="text-xl font-bold text-slate-800">Calibrate Network</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="services.html" class="text-slate-700 hover:text-blue-600 font-medium transition-colors">Services</a>
+                    <a href="about.html" class="text-blue-600 font-medium">About</a>
+                    <a href="contact.html" class="text-slate-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+                </div>
+                
+                <a href="contact.html" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">
+                    Get Quote
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center reveal-element">
+                <h1 class="text-5xl font-bold text-slate-800 mb-6">
+                    Our <span class="gradient-text">Story</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Founded by brand founders who understand the challenges of scaling e-commerce businesses. 
+                    We've built, scaled, and sold our own brands, generating over $250M in revenue.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal-element">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-6">
+                        Built by <span class="gradient-text">Founders, For Founders</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                        Calibrate Network was born from the real-world experience of our leadership team. Before opening 
+                        our doors to outside customers, we built, purchased, and ran several of our own e-commerce brands, 
+                        doing over $250M in revenue and fulfilling over 3M packages a year.
+                    </p>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        We know building a brand is tough, and working with a 3PL can be even harder. Our platform helps 
+                        founders focus on their strengths—bringing bold ideas to life and delivering value to customers.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-slate-50 rounded-xl">
+                            <div class="text-3xl font-bold metric-highlight">$250M+</div>
+                            <div class="text-slate-600">Revenue from Own Brands</div>
+                        </div>
+                        <div class="text-center p-4 bg-slate-50 rounded-xl">
+                            <div class="text-3xl font-bold metric-highlight">3M+</div>
+                            <div class="text-slate-600">Packages Fulfilled Annually</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-element">
+                    <img src="resources/warehouse-aerial.jpg" alt="Calibrate Network Warehouse" class="rounded-2xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Leadership <span class="gradient-text">Team</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    100+ years of combined experience scaling hyper-growth businesses. Our team has worked with 
+                    Fortune 50 companies and built successful e-commerce brands from the ground up.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Barry Davison - CEO -->
+                <div class="leader-card rounded-2xl p-8 reveal-element" onclick="openModal('barry-modal')">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <img src="resources/barry-davison.jpg" alt="Barry Davison" class="w-24 h-24 rounded-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Barry Davison</h3>
+                            <p class="text-blue-600 font-semibold mb-3">Chief Executive Officer</p>
+                            <p class="text-slate-600 mb-4">
+                                Experienced professional with diverse skills across logistics, IT systems, finance & accounting, 
+                                and leadership. Corporate experience with Andersen and Abbott, plus ownership of logistics, 
+                                software, and apparel companies.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">30+ Years Experience</span>
+                                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm rounded-full">International Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- John Allen - CMO -->
+                <div class="leader-card rounded-2xl p-8 reveal-element" onclick="openModal('john-modal')">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <img src="resources/john-allen.jpg" alt="John Allen" class="w-24 h-24 rounded-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">John Allen</h3>
+                            <p class="text-blue-600 font-semibold mb-3">Chief Marketing Officer</p>
+                            <p class="text-slate-600 mb-4">
+                                Serial entrepreneur who started his first company as a Temple University junior. 
+                                Co-founded Ivory Ella, a $30M online brand that donated over $2M to elephant conservation. 
+                                Former CEO of Alta Gracia living wage apparel company.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 text-sm rounded-full">$30M Brand Builder</span>
+                                <span class="px-3 py-1 bg-amber-100 text-amber-700 text-sm rounded-full">Forbes Council</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bill Horrocks - CFO -->
+                <div class="leader-card rounded-2xl p-8 reveal-element" onclick="openModal('bill-modal')">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <img src="resources/bill-horrocks.jpg" alt="Bill Horrocks" class="w-24 h-24 rounded-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Bill Horrocks</h3>
+                            <p class="text-blue-600 font-semibold mb-3">Chief Financial Officer</p>
+                            <p class="text-slate-600 mb-4">
+                                Nearly 30 years of executive experience in Finance, Product Management and IT. 
+                                Former Comcast executive who launched Comcast Business and Xfinity Home. 
+                                CFO of Ivory Ella during its rapid growth to $30M in revenue.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full">Fortune 50 Experience</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">$10B Business Launch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Suzanne Travaille - COO -->
+                <div class="leader-card rounded-2xl p-8 reveal-element" onclick="openModal('suzanne-modal')">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <img src="resources/suzanne-travaille.jpg" alt="Suzanne Travaille" class="w-24 h-24 rounded-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Suzanne Travaille</h3>
+                            <p class="text-blue-600 font-semibold mb-3">Chief Operating Officer</p>
+                            <p class="text-slate-600 mb-4">
+                                Operations and Finance Executive with 20+ years in apparel and manufacturing. 
+                                Leadership roles with Alta Gracia and Knights Apparel, consultant for Hanes and Kitex USA. 
+                                Expertise in strategic planning, risk management, and operational excellence.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-rose-100 text-rose-700 text-sm rounded-full">20+ Years Ops</span>
+                                <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-sm rounded-full">Manufacturing Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Success <span class="gradient-text">Stories</span>
+                </h2>
+                <p class="text-xl text-slate-600">
+                    Real results from brands we've helped scale
+                </p>
+            </div>
+            
+            <div class="space-y-16">
+                <!-- Ivory Ella Case Study -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center reveal-element">
+                    <div>
+                        <h3 class="text-3xl font-bold text-slate-800 mb-6">Case Study: Ivory Ella</h3>
+                        <div class="space-y-6">
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-slate-800 mb-2">Challenge</h4>
+                                <p class="text-slate-600">
+                                    Very fast initial growth - $14M+ in just the first 8 months. One of the fastest-growing 
+                                    DTC brands and largest Shopify customers at the time. Demand outran throughput with 
+                                    over 1M packages annually and limited supply chain experience.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-slate-800 mb-2">Solution</h4>
+                                <p class="text-slate-600">
+                                    Established relationships with quality overseas suppliers, cut lead times and costs in half, 
+                                    optimized logistics and negotiated competitive shipping rates, implemented financial 
+                                    and operational metrics to significantly improve profitability.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-slate-800 mb-2">Result</h4>
+                                <p class="text-slate-600">
+                                    Successfully scaled to a $30M brand with improved operational efficiency and profitability. 
+                                    Donated over $2M to elephant conservation and other charitable causes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="resources/ivory-ella-case.jpg" alt="Ivory Ella Case Study" class="rounded-2xl shadow-lg w-full">
+                    </div>
+                </div>
+                
+                <!-- Self-Care Is For Everyone Case Study -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center reveal-element">
+                    <div class="order-2 lg:order-1">
+                        <img src="resources/picking-packing.jpg" alt="Fulfillment Operations" class="rounded-2xl shadow-lg w-full">
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <h3 class="text-3xl font-bold text-slate-800 mb-6">Case Study: Self-Care Is For Everyone</h3>
+                        <div class="space-y-6">
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-slate-800 mb-2">Challenge</h4>
+                                <p class="text-slate-600">
+                                    Rapid growth from startup to 7 figures in just 16 months. Hundreds of designs and 
+                                    over 40,000 unique SKUs with print-to-order fulfillment. Lack of financial discipline, 
+                                    product management expertise, and customer knowledge.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-slate-800 mb-2">Solution</h4>
+                                <p class="text-slate-600">
+                                    Reduced designs and SKUs by 80%, identified and promoted best sellers, implemented 
+                                    new product release process with metrics and customer feedback loops, optimized 
+                                    product placement to predetermine print schedules for faster shipping.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-slate-800 mb-2">Result</h4>
+                                <p class="text-slate-600">
+                                    Improved operational efficiency, faster order fulfillment, and better inventory management. 
+                                    Sustainable growth with data-driven product decisions and improved profitability.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warehouse & Expansion -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Our <span class="gradient-text">Facilities</span>
+                </h2>
+                <p class="text-xl text-slate-600">
+                    Current operations and future expansion plans
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal-element">
+                    <h3 class="text-3xl font-bold text-slate-800 mb-6">Abbeville, South Carolina</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span class="text-slate-700"><strong>500,000 sq ft</strong> of warehouse space</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span class="text-slate-700"><strong>6 loading docks</strong> for receiving and outbound</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span class="text-slate-700">Daily pickups from <strong>FedEx, UPS, and USPS</strong></span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span class="text-slate-700"><strong>150,000 sq ft</strong> of expansion space available</span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-2xl font-bold text-slate-800 mb-4">Future Expansion</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                            <span class="text-slate-700"><strong>West Coast Distribution Center</strong> - Q4 2025</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                            <span class="text-slate-700"><strong>Northeast Distribution Center</strong> - Q4 2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-element">
+                    <img src="resources/loading-dock.jpg" alt="Warehouse Loading Dock" class="rounded-2xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-slate-800 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">
+                Ready to Partner with Proven Leaders?
+            </h2>
+            <p class="text-xl text-slate-300 mb-8">
+                Join the brands who trust Calibrate Network to handle their fulfillment and logistics
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg">
+                    Get Started Today
+                </a>
+                <a href="services.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-slate-800 transition-all">
+                    View Our Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals for Leadership Team -->
+    <!-- Barry Davison Modal -->
+    <div id="barry-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center space-x-6 mb-6">
+                    <img src="resources/barry-davison.jpg" alt="Barry Davison" class="w-20 h-20 rounded-full object-cover">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Barry Davison</h3>
+                        <p class="text-blue-600 font-semibold">Chief Executive Officer</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-slate-600">
+                    <p>Barry Davison is an experienced professional with a diverse range of skills and knowledge across logistics, IT systems, finance & accounting, and leadership of teams. He has worked with large companies such as Andersen and Abbott both domestically and internationally, providing him with a wealth of knowledge in these areas.</p>
+                    <p>In addition to his corporate experience, Barry has also owned and grown small companies in the logistics, software development, leadership training, and apparel manufacturing/sales industries. This combination of big and small company experience has given him a broad understanding of the importance of structure and innovation, as well as the drive to get results with highly motivated teams.</p>
+                    <p>Barry's international experience is a plus in today's interconnected world, where he has developed the nuances and confidence to work with teams across the globe. He is driven by data and results, ensuring that his team knows if they are winning or losing and what the score is, which minimizes surprises and helps deliver meaningful results for their customers.</p>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="closeModal('barry-modal')" class="btn-primary text-white px-6 py-2 rounded-lg">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- John Allen Modal -->
+    <div id="john-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center space-x-6 mb-6">
+                    <img src="resources/john-allen.jpg" alt="John Allen" class="w-20 h-20 rounded-full object-cover">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">John Allen</h3>
+                        <p class="text-blue-600 font-semibold">Chief Marketing Officer</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-slate-600">
+                    <p>John Allen started his first company, TM38, as a junior at Temple University. TM38 is a social media marketing agency that helps companies build brand awareness. Following TM38, John and his partners launched Boho Outfitters, an online jewelry retailer that quickly grossed up to $40k monthly.</p>
+                    <p>John and his partners leveraged Boho into the creation and launch of Ivory Ella, a $30M online brand that has donated over $2M to saving elephants and other charitable causes. As the company's CEO, John managed operations, including 150 employees.</p>
+                    <p>John then served as CEO of Alta Gracia, the only independently certified Living Wage apparel company in the developing world. Alta Gracia's products are sold in over 500 University bookstores. John has been recognized for his entrepreneurship, employment, and charitable efforts by Apparel Magazine winning the Top Innovator award and sits on the Forbes Advisory Council.</p>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="closeModal('john-modal')" class="btn-primary text-white px-6 py-2 rounded-lg">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Horrocks Modal -->
+    <div id="bill-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center space-x-6 mb-6">
+                    <img src="resources/bill-horrocks.jpg" alt="Bill Horrocks" class="w-20 h-20 rounded-full object-cover">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Bill Horrocks</h3>
+                        <p class="text-blue-600 font-semibold">Chief Financial Officer</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-slate-600">
+                    <p>Bill has experience in companies of every size, including startups and Fortune 50 companies. He has run critical organizations in Finance, Product Management and Information Technology in an executive role for almost 30 years.</p>
+                    <p>His first executive role was at Comcast where Bill was responsible for the Cable Division finance organization. In that role he managed annual budgets, planning, capital spending and IT infrastructure. While there, Bill launched Comcast's first commercial telecommunications service offering, which evolved into Comcast Business (now $10 B in annual revenues).</p>
+                    <p>After launching his own startup in the security and home automation space, Bill returned to Comcast to lead the launch of Xfinity Home. This new line of business reached 1 million subscribers in less than 5 years as Comcast's first new residential line of business in more than 20 years. Bill retired from Comcast and became the CFO of Ivory Ella, an apparel brand that had grown to $30M in revenue in less than 2 years.</p>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="closeModal('bill-modal')" class="btn-primary text-white px-6 py-2 rounded-lg">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suzanne Travaille Modal -->
+    <div id="suzanne-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center space-x-6 mb-6">
+                    <img src="resources/suzanne-travaille.jpg" alt="Suzanne Travaille" class="w-20 h-20 rounded-full object-cover">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Suzanne Travaille</h3>
+                        <p class="text-blue-600 font-semibold">Chief Operating Officer</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-slate-600">
+                    <p>Suzanne is a Operations and Finance Executive with over twenty years of experience in apparel and manufacturing. Suzanne has held leadership roles with Alta Gracia and Knights Apparel and has been a consultant for Hanes and Kitex USA. She has a proven track record of taking charge of operations and steering companies to new heights of efficiency, profitability and sustainability.</p>
+                    <p>Suzanne has a history of partnering with senior executives to drive internal growth, expand process capabilities, and create a culture of continuous improvement and operational excellence. Her specific areas of expertise include Strategic Planning/Execution, Risk Management, Cost and Efficiency Controls, Team Leadership, Systems Integration and Management, Cross-Functional Collaboration, Audits and Compliance and Logistics.</p>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="closeModal('suzanne-modal')" class="btn-primary text-white px-6 py-2 rounded-lg">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="resources/logo.png" alt="Calibrate Network" class="h-8 w-8">
+                        <span class="text-lg font-bold">Calibrate Network</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        A 3PL fulfillment network created by brand founders for brand founders.
+                    </p>
+                    <p class="text-slate-400 text-sm">
+                        234 Industrial Park Rd<br>
+                        Abbeville, SC 29620
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="services.html" class="block text-slate-400 hover:text-white transition-colors">Services</a>
+                        <a href="about.html" class="block text-blue-400">About</a>
+                        <a href="contact.html" class="block text-slate-400 hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-slate-400">
+                        <p>Phone: (678) 643-6943</p>
+                        <p>Email: mike.hornigold@calibratenetwork.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2025 Calibrate Network. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <script>
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                closeModal(e.target.id);
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal) {
+                    closeModal(activeModal.id);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Calibrate Network | 3PL Fulfillment Solutions</title>
+    <meta name="description" content="Complete 3PL fulfillment services including end-to-end fulfillment, retail distribution, Amazon FBA processing, kitting, returns management, and more.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #1e3a8a);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .calculator-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border: 2px solid #e2e8f0;
+        }
+        
+        .slider-container {
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .slider:hover {
+            opacity: 1;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+        }
+        
+        .checkbox-custom {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .checkbox-custom:checked {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+        
+        .checkbox-custom:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-700">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/logo.png" alt="Calibrate Network" class="h-10 w-10">
+                    <span class="text-xl font-bold text-slate-800">Calibrate Network</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="services.html" class="text-blue-600 font-medium">Services</a>
+                    <a href="about.html" class="text-slate-700 hover:text-blue-600 font-medium transition-colors">About</a>
+                    <a href="contact.html" class="text-slate-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+                </div>
+                
+                <a href="contact.html" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">
+                    Get Quote
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center reveal-element">
+                <h1 class="text-5xl font-bold text-slate-800 mb-6">
+                    End-to-End <span class="gradient-text">Fulfillment Solutions</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    From product sourcing to end customer delivery, we handle all the logistics 
+                    so you can focus on what you do best - growing your brand.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Calculator -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Calculate Your <span class="gradient-text">Fulfillment Costs</span>
+                </h2>
+                <p class="text-xl text-slate-600">
+                    Get an instant estimate of your monthly fulfillment costs with our interactive calculator
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="calculator-card rounded-2xl p-8 reveal-element">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">Service Calculator</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Monthly Order Volume: <span id="order-volume-value">1,000</span> orders
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" min="100" max="10000" value="1000" class="slider" id="order-volume">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Average Package Weight: <span id="package-weight-value">2.5</span> lbs
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" min="0.5" max="10" step="0.5" value="2.5" class="slider" id="package-weight">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Storage Needs: <span id="storage-value">50</span> pallets
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" min="10" max="500" value="50" class="slider" id="storage-needs">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-4">Additional Services</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" id="kitting-service">
+                                    <span class="text-slate-700">Kitting & Assembly (+$0.50/order)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" id="returns-service">
+                                    <span class="text-slate-700">Returns Management (+$2.00/return)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" id="temperature-service">
+                                    <span class="text-slate-700">Temperature-Controlled Storage (+$5/pallet)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal-element">
+                    <div class="bg-slate-800 text-white rounded-2xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">Estimated Monthly Cost</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span>Fulfillment Fees</span>
+                                <span id="fulfillment-cost">$2,500</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span>Storage Fees</span>
+                                <span id="storage-cost">$750</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                                <span>Additional Services</span>
+                                <span id="additional-cost">$0</span>
+                            </div>
+                            <div class="flex justify-between items-center py-4 text-xl font-bold border-t-2 border-blue-500">
+                                <span>Total Monthly Cost</span>
+                                <span id="total-cost" class="text-blue-400">$3,250</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-blue-900/30 rounded-lg">
+                            <p class="text-sm text-blue-200 mb-2">Estimated Savings vs Self-Fulfillment:</p>
+                            <p class="text-2xl font-bold text-green-400" id="savings-amount">$1,250/month</p>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <a href="contact.html" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg w-full text-center block">
+                                Get Exact Quote
+                            </a>
+                            <p class="text-xs text-slate-400 text-center mt-2">
+                                *Prices are estimates. Contact us for a detailed quote based on your specific needs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Our <span class="gradient-text">Service Offerings</span>
+                </h2>
+                <p class="text-xl text-slate-600">
+                    Comprehensive 3PL solutions tailored to your business needs
+                </p>
+            </div>
+            
+            <div class="space-y-16">
+                <!-- End-to-End Fulfillment -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center reveal-element">
+                    <div>
+                        <div class="service-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-slate-800 mb-4">End-to-End Fulfillment</h3>
+                        <p class="text-slate-600 text-lg mb-6">
+                            Complete DTC and B2B fulfillment services from receiving to shipping. Our streamlined process 
+                            ensures same-day pick, pack, and ship for orders received by 2 PM.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span class="text-slate-700">Same-day order processing</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span class="text-slate-700">Real-time inventory management</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span class="text-slate-700">Multi-channel fulfillment</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span class="text-slate-700">Quality control at every step</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="resources/picking-packing.jpg" alt="Fulfillment Operations" class="rounded-2xl shadow-lg w-full">
+                    </div>
+                </div>
+                
+                <!-- Retail & Wholesale Distribution -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center reveal-element">
+                    <div class="order-2 lg:order-1">
+                        <img src="resources/loading-dock.jpg" alt="Distribution Center" class="rounded-2xl shadow-lg w-full">
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <div class="service-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-slate-800 mb-4">Retail & Wholesale Distribution</h3>
+                        <p class="text-slate-600 text-lg mb-6">
+                            B2B distribution to retailers, wholesalers, and major marketplaces. We handle large volume 
+                            orders with custom EDI integration and compliance requirements.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                <span class="text-slate-700">Custom EDI integration</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                <span class="text-slate-700">Retail compliance management</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                <span class="text-slate-700">Bulk order processing</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                <span class="text-slate-700">Cross-docking capabilities</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Amazon FBA Processing -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center reveal-element">
+                    <div>
+                        <div class="service-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-slate-800 mb-4">Amazon FBA Processing</h3>
+                        <p class="text-slate-600 text-lg mb-6">
+                            Streamlined FBA preparation and processing with optimized shipping to Amazon fulfillment 
+                            centers. We ensure compliance with all FBA requirements and labeling standards.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <span class="text-slate-700">FBA preparation & labeling</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <span class="text-slate-700">Optimized shipping to FBA</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <span class="text-slate-700">Inventory reconciliation</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <span class="text-slate-700">FBA returns processing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="resources/warehouse-aerial.jpg" alt="Warehouse Operations" class="rounded-2xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storage Solutions -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Flexible <span class="gradient-text">Storage Solutions</span>
+                </h2>
+                <p class="text-xl text-slate-600">
+                    Multiple storage options to meet your specific product requirements
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-slate-50 rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-10 h-10 text-blue-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Pallet Storage</h3>
+                    <p class="text-slate-600 mb-4">Full pallet storage for bulk inventory with easy access for receiving and shipping.</p>
+                    <div class="text-3xl font-bold text-blue-600">$15/pallet</div>
+                    <div class="text-sm text-slate-500">per month</div>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-10 h-10 text-emerald-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Carton Storage</h3>
+                    <p class="text-slate-600 mb-4">Individual carton storage for faster picking and better inventory management.</p>
+                    <div class="text-3xl font-bold text-emerald-600">$2/carton</div>
+                    <div class="text-sm text-slate-500">per month</div>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-10 h-10 text-amber-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Temperature Controlled</h3>
+                    <p class="text-slate-600 mb-4">Climate-controlled storage for temperature-sensitive products and food-grade items.</p>
+                    <div class="text-3xl font-bold text-amber-600">$25/pallet</div>
+                    <div class="text-sm text-slate-500">per month</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Integration -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal-element">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-6">
+                        Advanced <span class="gradient-text">Technology</span>
+                    </h2>
+                    <p class="text-xl text-slate-600 mb-8">
+                        Our warehouses dynamically assign products to optimized picking locations, 
+                        reducing costs and drastically increasing pick and pack speed.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                            <div>
+                                <strong class="text-slate-800">Real-Time Dashboarding:</strong>
+                                <p class="text-slate-600">Live feeds for receiving, outbound, and inventory updates</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                            <div>
+                                <strong class="text-slate-800">API Integration:</strong>
+                                <p class="text-slate-600">Support for API, EDI, and CSV formats</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                            <div>
+                                <strong class="text-slate-800">International Shipping:</strong>
+                                <p class="text-slate-600">Fully integrated global fulfillment solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-element">
+                    <img src="resources/technology-dashboard.jpg" alt="Technology Dashboard" class="rounded-2xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Served -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">
+                    Industries We <span class="gradient-text">Serve</span>
+                </h2>
+                <p class="text-xl text-slate-600">
+                    Specialized expertise across multiple product categories
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-hover bg-slate-50 rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8 text-blue-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">General Merchandise</h3>
+                    <p class="text-slate-600 text-sm">Everyday consumer products and retail goods</p>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8 text-emerald-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Consumer Packaged Goods</h3>
+                    <p class="text-slate-600 text-sm">CPG brands with fast-moving inventory</p>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8 text-amber-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Fast-Moving Goods</h3>
+                    <p class="text-slate-600 text-sm">FMCG with high turnover requirements</p>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-8 h-8 text-purple-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Apparel & Fashion</h3>
+                    <p class="text-slate-600 text-sm">Clothing brands with seasonal demands</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-slate-800 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">
+                Ready to Optimize Your Fulfillment?
+            </h2>
+            <p class="text-xl text-slate-300 mb-8">
+                Get a detailed quote tailored to your specific business needs
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg">
+                    Get Detailed Quote
+                </a>
+                <a href="about.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-slate-800 transition-all">
+                    View Case Studies
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="resources/logo.png" alt="Calibrate Network" class="h-8 w-8">
+                        <span class="text-lg font-bold">Calibrate Network</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        A 3PL fulfillment network created by brand founders for brand founders.
+                    </p>
+                    <p class="text-slate-400 text-sm">
+                        234 Industrial Park Rd<br>
+                        Abbeville, SC 29620
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="services.html" class="block text-blue-400">Services</a>
+                        <a href="about.html" class="block text-slate-400 hover:text-white transition-colors">About</a>
+                        <a href="contact.html" class="block text-slate-400 hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-slate-400">
+                        <p>Phone: (678) 643-6943</p>
+                        <p>Email: mike.hornigold@calibratenetwork.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2025 Calibrate Network. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
